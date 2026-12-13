@@ -1,0 +1,18 @@
+# Coding Club Handbook (Sample)
+
+## Membership and Fees
+Membership is open to all undergraduate and postgraduate students regardless of branch.
+The annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.
+Members receive access to the club repository, study groups, and monthly coding contests.
+
+## Weekly Meetups
+Regular meetups are held every Saturday from 3:00 PM to 5:00 PM in Seminar Hall B (sample venue).
+- First Saturday: beginner workshop (Python, Git, or APIs)
+- Second Saturday: paper reading or project demo
+- Third Saturday: practice contest
+- Fourth Saturday: open hacking session
+
+## Equipment Lending
+Members can borrow club hardware such as Raspberry Pi kits and USB-C hubs for up to 7 days.
+A refundable security deposit of ₹500 applies to hardware kits and is returned upon inspection.
+Late returns beyond 3 days incur a reminder and a temporary pause on borrowing privileges for the rest of the month.

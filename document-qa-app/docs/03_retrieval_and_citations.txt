@@ -1,0 +1,11 @@
+Retrieval and Citations
+=======================
+
+After chunking, the retriever ranks chunks by how closely they match the user question.
+Keyword search matches exact words, while embedding search matches similar meaning.
+
+The top-K highest-scoring chunks are passed into the prompt as evidence.
+For small local projects, a common starting value is K = 3 to 5 chunks.
+
+Citations let the user verify every claim in the answer.
+Each citation should include at least the source filename and the line range or chunk ID used.

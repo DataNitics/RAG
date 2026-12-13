@@ -1,0 +1,14 @@
+RAG Overview
+============
+
+Retrieval-Augmented Generation (RAG) combines document search with a language model.
+Instead of answering only from memory, the app first retrieves relevant passages from local files.
+
+A basic RAG pipeline has five stages:
+1. Collect documents the app is allowed to answer from.
+2. Split each document into small, focused text chunks.
+3. Search for the chunks most related to the user question.
+4. Insert the best chunks into the model prompt as evidence.
+5. Return an answer with citations pointing to the chunks used.
+
+If no retrieved chunk contains enough evidence, the app should say it does not know rather than guessing.

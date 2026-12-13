@@ -1,0 +1,13 @@
+Chunking Basics
+===============
+
+Chunking breaks long documents into smaller pieces so search can find exact answers.
+A common starting size is 300 to 500 tokens per chunk with 50 tokens of overlap.
+
+Overlap repeats a short span of text between neighboring chunks.
+This helps prevent an important sentence or fact from being split across a boundary.
+
+Good chunks keep one clear topic together and store metadata such as:
+- source filename
+- chunk ID
+- starting and ending line numbers
