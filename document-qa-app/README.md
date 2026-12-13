@@ -23,7 +23,11 @@ document-qa-app/
 │   ├── extract_text.py             # Extract & clean PDF/TXT/MD into data/processed_text
 │   └── chunk_documents.py          # Split cleaned text into data/chunks.jsonl
 ├── docs/                           # Initial starter notes for RAG basics
+├── app.py                          # Minimal QA wrapper: retrieve, gate, cite, verify
 ├── citations.py                    # Extract & verify inline [source: id, page N] citations
+├── eval_questions.json             # 7-question eval set (6 answerable + 1 unanswerable)
+├── evaluate_grounding.py           # Runs eval_questions.json -> grounding_eval.json
+├── grounding_eval.json             # Manual pass/fail grounding review (6 pass, 1 fail)
 ├── index_chunks.py                 # Build local Chroma vector store (chroma_db/)
 ├── search.py                       # Query chroma_db/ and build citation-ready prompts
 ├── requirements.txt                # Locked Python dependencies
@@ -58,6 +62,9 @@ python document-qa-app\search.py --show-prompt "What is the refund policy for la
 
 # 6. Test the citation verifier
 python document-qa-app\citations.py
+
+# 7. Run the grounding evaluation harness
+python document-qa-app\evaluate_grounding.py
 ```
 
 ## Chunk Format (JSONL)
@@ -81,6 +88,12 @@ Each line in `data/chunks.jsonl` stores one topic-focused chunk with citation me
 - [x] Save dependencies in `requirements.txt` and ignore `chroma_db/` in `.gitignore`.
 - [x] Build `index_chunks.py` and confirm `chroma_db/` is created with 12 chunks.
 - [x] Run `search.py` with 3 real questions and record results in `eval/retrieval_notes.md`.
+
+### Grounding Evaluation
+- [x] Create `eval_questions.json` with 6 answerable questions + 1 unanswerable question.
+- [x] Run `evaluate_grounding.py` to generate `grounding_eval.json`.
+- [x] Manually grade each item `pass`/`fail` with notes (6 pass, 1 fail on `q7` showing threshold `0.85` was too loose at distance `0.6093`).
+- [x] Commit `eval_questions.json` and `grounding_eval.json` to the repo.
 
 ### Basic RAG Flow
 - [x] Collect a few documents the app should answer from.

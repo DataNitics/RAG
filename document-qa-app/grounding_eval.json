@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the refund policy for late cancellation of a paid club event?",
+    "answer": "Registration fees for paid club events are fully refundable if cancelled at least 48 hours before the event starts.\nCancellations made less than 48 hours before the event receive a 50% refund or a transfer to the next event.\nNo refunds are issued after check-in closes, except in verified medical emergencies approved by the faculty coordinator. [source: club_handbook_sample__p01__c04, page 1]",
+    "citations": [
+      {
+        "id": "club_handbook_sample__p01__c04",
+        "source": "club_handbook_sample.txt",
+        "page": "1",
+        "section": "Hackathon and Event Refunds",
+        "distance": 0.2057,
+        "text": "Registration fees for paid club events are fully refundable if cancelled at least 48 hours before the event starts.\nCancellations made less than 48 hours before the event receive a 50% refund or a transfer to the next event.\nNo refunds are issued after check-in closes, except in verified medical emergencies approved by the faculty coordinator."
+      }
+    ],
+    "expected_source": "data/raw/club_handbook_sample.txt",
+    "expected_chunk_id": "club_handbook_sample__p01__c04",
+    "expected_evidence": "Cancellations made less than 48 hours before the event receive a 50% refund or a transfer to the next event.",
+    "grounded": "pass",
+    "notes": "Cited chunk club_handbook_sample__p01__c04 (distance 0.2057) directly states the 48-hour full refund, <48-hour 50% refund/transfer, and post-check-in rule."
+  },
+  {
+    "id": "q2",
+    "question": "What is the annual coding club membership fee?",
+    "answer": "Membership is open to all undergraduate and postgraduate students regardless of branch.\nThe annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.\nMembers receive access to the club repository, study groups, and monthly coding contests. [source: club_handbook_sample__p01__c01, page 1]",
+    "citations": [
+      {
+        "id": "club_handbook_sample__p01__c01",
+        "source": "club_handbook_sample.txt",
+        "page": "1",
+        "section": "Membership and Fees",
+        "distance": 0.2734,
+        "text": "Membership is open to all undergraduate and postgraduate students regardless of branch.\nThe annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.\nMembers receive access to the club repository, study groups, and monthly coding contests."
+      }
+    ],
+    "expected_source": "data/raw/club_handbook_sample.txt",
+    "expected_chunk_id": "club_handbook_sample__p01__c01",
+    "expected_evidence": "The annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.",
+    "grounded": "pass",
+    "notes": "Cited chunk club_handbook_sample__p01__c01 (distance 0.2734) explicitly states the annual membership fee is ₹300."
+  },
+  {
+    "id": "q3",
+    "question": "What is the semester mess advance fee and daily dinner timing?",
+    "answer": "The semester mess advance is ₹18,500 per student and is payable at the start of each term.\nDaily mess timings are:\n- Breakfast: 7:30 AM to 9:30 AM\n- Lunch: 12:30 PM to 2:15 PM\n- Dinner: 7:30 PM to 9:30 PM\nRebate requests for leaves longer than 4 consecutive days must be submitted at least 2 days in advance. [source: hostel_faq_sample__p01__c01, page 1]",
+    "citations": [
+      {
+        "id": "hostel_faq_sample__p01__c01",
+        "source": "hostel_faq_sample.txt",
+        "page": "1",
+        "section": "Mess Fees and Timings",
+        "distance": 0.2617,
+        "text": "The semester mess advance is ₹18,500 per student and is payable at the start of each term.\nDaily mess timings are:\n- Breakfast: 7:30 AM to 9:30 AM\n- Lunch: 12:30 PM to 2:15 PM\n- Dinner: 7:30 PM to 9:30 PM\nRebate requests for leaves longer than 4 consecutive days must be submitted at least 2 days in advance."
+      }
+    ],
+    "expected_source": "data/raw/hostel_faq_sample.txt",
+    "expected_chunk_id": "hostel_faq_sample__p01__c01",
+    "expected_evidence": "The semester mess advance is ₹18,500 per student and Dinner is 7:30 PM to 9:30 PM.",
+    "grounded": "pass",
+    "notes": "Cited chunk hostel_faq_sample__p01__c01 (distance 0.2617) states both the ₹18,500 semester mess advance and Dinner timing (7:30 PM to 9:30 PM)."
+  },
+  {
+    "id": "q4",
+    "question": "When does the main hostel gate close on weekdays and weekends?",
+    "answer": "The main hostel gate closes at 10:30 PM on weekdays and 11:00 PM on weekends.\nStudents returning late for academic lab work must carry a signed slip from their faculty advisor.\nOvernight leave requests require prior digital approval on the sample hostel portal. [source: hostel_faq_sample__p01__c02, page 1]",
+    "citations": [
+      {
+        "id": "hostel_faq_sample__p01__c02",
+        "source": "hostel_faq_sample.txt",
+        "page": "1",
+        "section": "Gate Timing and Leave",
+        "distance": 0.2529,
+        "text": "The main hostel gate closes at 10:30 PM on weekdays and 11:00 PM on weekends.\nStudents returning late for academic lab work must carry a signed slip from their faculty advisor.\nOvernight leave requests require prior digital approval on the sample hostel portal."
+      }
+    ],
+    "expected_source": "data/raw/hostel_faq_sample.txt",
+    "expected_chunk_id": "hostel_faq_sample__p01__c02",
+    "expected_evidence": "The main hostel gate closes at 10:30 PM on weekdays and 11:00 PM on weekends.",
+    "grounded": "pass",
+    "notes": "Cited chunk hostel_faq_sample__p01__c02 (distance 0.2529) directly states 10:30 PM on weekdays and 11:00 PM on weekends."
+  },
+  {
+    "id": "q5",
+    "question": "What is the minimum CGPA and attendance required for campus placement?",
+    "answer": "Students must maintain a minimum CGPA of 6.5 and have at least 75% attendance to participate in campus placements.\nStudents with one active backlog are not eligible for Day 1 companies unless the company policy explicitly allows it.\nAll final-year students must register on the sample placement portal before August 15. [source: placement_rules_sample__p01__c01, page 1]",
+    "citations": [
+      {
+        "id": "placement_rules_sample__p01__c01",
+        "source": "placement_rules_sample.md",
+        "page": "1",
+        "section": "Eligibility",
+        "distance": 0.1669,
+        "text": "Students must maintain a minimum CGPA of 6.5 and have at least 75% attendance to participate in campus placements.\nStudents with one active backlog are not eligible for Day 1 companies unless the company policy explicitly allows it.\nAll final-year students must register on the sample placement portal before August 15."
+      }
+    ],
+    "expected_source": "data/raw/placement_rules_sample.md",
+    "expected_chunk_id": "placement_rules_sample__p01__c01",
+    "expected_evidence": "Students must maintain a minimum CGPA of 6.5 and have at least 75% attendance to participate in campus placements.",
+    "grounded": "pass",
+    "notes": "Cited chunk placement_rules_sample__p01__c01 (distance 0.1669) explicitly gives the 6.5 CGPA and 75% attendance requirements."
+  },
+  {
+    "id": "q6",
+    "question": "When can a student apply for a dream offer after accepting a placement offer?",
+    "answer": "A student who accepts an offer through campus placement cannot sit for lower CTC companies later.\nStudents may apply for a dream offer only if the new package is at least 1.5x the current accepted CTC or above ₹12,00,000 per year.\nOffer acceptance or rejection must be confirmed in writing within 48 hours of the result announcement. [source: placement_rules_sample__p01__c02, page 1]",
+    "citations": [
+      {
+        "id": "placement_rules_sample__p01__c02",
+        "source": "placement_rules_sample.md",
+        "page": "1",
+        "section": "Offer Rules",
+        "distance": 0.3336,
+        "text": "A student who accepts an offer through campus placement cannot sit for lower CTC companies later.\nStudents may apply for a dream offer only if the new package is at least 1.5x the current accepted CTC or above ₹12,00,000 per year.\nOffer acceptance or rejection must be confirmed in writing within 48 hours of the result announcement."
+      }
+    ],
+    "expected_source": "data/raw/placement_rules_sample.md",
+    "expected_chunk_id": "placement_rules_sample__p01__c02",
+    "expected_evidence": "Students may apply for a dream offer only if the new package is at least 1.5x the current accepted CTC or above ₹12,00,000 per year.",
+    "grounded": "pass",
+    "notes": "Cited chunk placement_rules_sample__p01__c02 (distance 0.3336) explicitly states the 1.5x CTC or > ₹12,00,000/year rule."
+  },
+  {
+    "id": "q7",
+    "question": "What is the monthly parking fee for electric scooters on campus?",
+    "answer": "Membership is open to all undergraduate and postgraduate students regardless of branch.\nThe annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.\nMembers receive access to the club repository, study groups, and monthly coding contests. [source: club_handbook_sample__p01__c01, page 1]",
+    "citations": [
+      {
+        "id": "club_handbook_sample__p01__c01",
+        "source": "club_handbook_sample.txt",
+        "page": "1",
+        "section": "Membership and Fees",
+        "distance": 0.6093,
+        "text": "Membership is open to all undergraduate and postgraduate students regardless of branch.\nThe annual membership fee is ₹300, which covers workshop snacks, stickers, and cloud credits for sample hackathons.\nMembers receive access to the club repository, study groups, and monthly coding contests."
+      }
+    ],
+    "expected_source": null,
+    "expected_chunk_id": null,
+    "expected_evidence": "Not answerable from the provided documents.",
+    "grounded": "fail",
+    "notes": "Unanswerable question: none of the documents mention electric scooter parking fees. The app returned club_handbook_sample__p01__c01 (distance 0.6093) on the word 'fee' because MAX_DISTANCE_THRESHOLD=0.85 was too loose. Fix: tighten threshold to ~0.45-0.50 or pass through an LLM with the fallback rule."
+  }
+]
