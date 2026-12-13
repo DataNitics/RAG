@@ -1,0 +1,27 @@
+# Example Cited Answers
+
+These answers were grounded in the sample documents under `data/raw/` and checked against the chunk IDs in `data/chunks.jsonl`.
+
+---
+
+## Example 1 — Event Refund Policy
+
+**Question:**
+What is the refund policy for late cancellation of a paid club event?
+
+**Answer:**
+Cancellations made at least 48 hours before the event starts receive a full refund [source: club_handbook_sample__p01__c04, page 1]. Cancellations made less than 48 hours before the event receive a 50% refund or a transfer to the next event [source: club_handbook_sample__p01__c04, page 1]. No refunds are issued after check-in closes, except in verified medical emergencies approved by the faculty coordinator [source: club_handbook_sample__p01__c04, page 1].
+
+**Verify in:** `data/raw/club_handbook_sample.txt` (Section: *Hackathon and Event Refunds*)
+
+---
+
+## Example 2 — Campus Placement Eligibility & Dream Offers
+
+**Question:**
+What are the minimum eligibility requirements for campus placement, and when can a student apply for a dream offer?
+
+**Answer:**
+To participate in campus placements, students must have a minimum CGPA of 6.5 and at least 75% attendance [source: placement_rules_sample__p01__c01, page 1]. Students with one active backlog are not eligible for Day 1 companies unless the company policy explicitly allows it [source: placement_rules_sample__p01__c01, page 1]. After accepting an offer, a student may apply for a dream offer only if the new package is at least 1.5x the current accepted CTC or above ₹12,00,000 per year [source: placement_rules_sample__p01__c02, page 1].
+
+**Verify in:** `data/raw/placement_rules_sample.md` (Sections: *Eligibility*, *Offer Rules*)

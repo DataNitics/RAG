@@ -17,12 +17,15 @@ document-qa-app/
 │   └── chunks.jsonl                # 12 searchable JSONL chunks used by index_chunks.py
 ├── eval/
 │   └── retrieval_notes.md          # Sample queries & top-3 retrieved chunks
+├── examples/
+│   └── cited_answers.txt           # Sample questions with verified inline citations
 ├── scripts/
 │   ├── extract_text.py             # Extract & clean PDF/TXT/MD into data/processed_text
 │   └── chunk_documents.py          # Split cleaned text into data/chunks.jsonl
 ├── docs/                           # Initial starter notes for RAG basics
+├── citations.py                    # Extract & verify inline [source: id, page N] citations
 ├── index_chunks.py                 # Build local Chroma vector store (chroma_db/)
-├── search.py                       # Query chroma_db/ and print top-K chunks
+├── search.py                       # Query chroma_db/ and build citation-ready prompts
 ├── requirements.txt                # Locked Python dependencies
 ├── .gitignore                      # Ignores .venv/, chroma_db/, __pycache__/, .env
 ├── questions.md
@@ -50,8 +53,11 @@ python document-qa-app\index_chunks.py
 
 # 5. Search the index
 python document-qa-app\search.py
-# Or pass a custom question:
-python document-qa-app\search.py "What is the hostel gate timing on weekends?"
+# Or print a full grounded prompt requiring [source: id, page N] citations:
+python document-qa-app\search.py --show-prompt "What is the refund policy for late cancellation?"
+
+# 6. Test the citation verifier
+python document-qa-app\citations.py
 ```
 
 ## Chunk Format (JSONL)
@@ -80,5 +86,5 @@ Each line in `data/chunks.jsonl` stores one topic-focused chunk with citation me
 - [x] Collect a few documents the app should answer from.
 - [x] Split each document into small text chunks.
 - [x] Search for chunks related to the user question.
-- [ ] Put the best chunks into the model prompt as evidence.
-- [ ] Return an answer with citations to the chunks used.
+- [x] Put the best chunks into the model prompt as evidence (`build_prompt`).
+- [x] Return an answer with citations to the chunks used (`citations.py`, `examples/cited_answers.txt`).
