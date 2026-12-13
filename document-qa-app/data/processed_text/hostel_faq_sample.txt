@@ -17,3 +17,8 @@ Overnight leave requests require prior digital approval on the sample hostel por
 Each student room includes high-speed Wi-Fi and two power outlets.
 Maintenance issues such as leaking taps, broken fans, or Wi-Fi outages should be logged under the hostel ticket system and are typically resolved within 24 to 48 hours.
 Lost hostel ID card replacement costs ₹200.
+
+## Visitors and Quiet Hours
+Quiet hours run from 11:00 PM to 6:00 AM every day across all hostel blocks.
+Day visitors are allowed only in the common lobby between 9:00 AM and 6:00 PM after signing the security register.
+Overnight guests are not permitted inside student rooms without written warden approval.

@@ -16,3 +16,8 @@ Regular meetups are held every Saturday from 3:00 PM to 5:00 PM in Seminar Hall 
 Members can borrow club hardware such as Raspberry Pi kits and USB-C hubs for up to 7 days.
 A refundable security deposit of ₹500 applies to hardware kits and is returned upon inspection.
 Late returns beyond 3 days incur a reminder and a temporary pause on borrowing privileges for the rest of the month.
+
+## Hackathon and Event Refunds
+Registration fees for paid club events are fully refundable if cancelled at least 48 hours before the event starts.
+Cancellations made less than 48 hours before the event receive a 50% refund or a transfer to the next event.
+No refunds are issued after check-in closes, except in verified medical emergencies approved by the faculty coordinator.

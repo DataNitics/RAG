@@ -11,7 +11,8 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 TEXT_DIR = ROOT / "data" / "processed_text"
-OUT_FILE = ROOT / "data" / "processed" / "chunks.jsonl"
+OUT_FILE = ROOT / "data" / "chunks.jsonl"
+PROCESSED_OUT_FILE = ROOT / "data" / "processed" / "chunks.jsonl"
 
 
 def find_original_filename(stem: str) -> str:
@@ -73,6 +74,7 @@ def split_by_page_and_section(text: str, stem: str, source: str) -> list[dict]:
 
 def build_chunks() -> None:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PROCESSED_OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     all_chunks: list[dict] = []
 
     for txt_path in sorted(TEXT_DIR.glob("*.txt")):
@@ -80,11 +82,15 @@ def build_chunks() -> None:
         source = find_original_filename(txt_path.stem)
         all_chunks.extend(split_by_page_and_section(text, txt_path.stem, source))
 
-    with OUT_FILE.open("w", encoding="utf-8") as f:
-        for chunk in all_chunks:
-            f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+    for out_path in (OUT_FILE, PROCESSED_OUT_FILE):
+        with out_path.open("w", encoding="utf-8") as f:
+            for chunk in all_chunks:
+                f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
 
-    print(f"Wrote {len(all_chunks)} chunks to {OUT_FILE.relative_to(ROOT)}")
+    print(
+        f"Wrote {len(all_chunks)} chunks to {OUT_FILE.relative_to(ROOT)} "
+        f"and {PROCESSED_OUT_FILE.relative_to(ROOT)}"
+    )
 
 
 if __name__ == "__main__":

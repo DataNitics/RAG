@@ -12,34 +12,51 @@ document-qa-app/
 │   │   ├── hostel_faq_sample.txt
 │   │   └── placement_rules_sample.md
 │   ├── processed_text/             # Cleaned extracted text outputs
-│   └── processed/
-│       └── chunks.jsonl            # Searchable JSONL chunks with metadata
-├── docs/                           # Initial starter notes for RAG basics
-│   ├── 01_rag_overview.txt
-│   ├── 02_chunking_basics.txt
-│   └── 03_retrieval_and_citations.txt
+│   ├── processed/
+│   │   └── chunks.jsonl            # Copy of JSONL chunks
+│   └── chunks.jsonl                # 12 searchable JSONL chunks used by index_chunks.py
+├── eval/
+│   └── retrieval_notes.md          # Sample queries & top-3 retrieved chunks
 ├── scripts/
 │   ├── extract_text.py             # Extract & clean PDF/TXT/MD into data/processed_text
-│   └── chunk_documents.py          # Split cleaned text into data/processed/chunks.jsonl
+│   └── chunk_documents.py          # Split cleaned text into data/chunks.jsonl
+├── docs/                           # Initial starter notes for RAG basics
+├── index_chunks.py                 # Build local Chroma vector store (chroma_db/)
+├── search.py                       # Query chroma_db/ and print top-K chunks
+├── requirements.txt                # Locked Python dependencies
+├── .gitignore                      # Ignores .venv/, chroma_db/, __pycache__/, .env
 ├── questions.md
 └── README.md
 ```
 
 > **Privacy note:** Do not commit private college notices, Aadhaar numbers, phone numbers, or internal company documents. All files in `data/raw/` are fictional sample documents safe for public sharing.
 
-## Run Extraction & Chunking
+## Setup & Run
 
 ```powershell
-# Optional, only needed if you add .pdf files to data/raw:
-# pip install pypdf
+# 1. Create and activate a virtual environment
+python -m venv document-qa-app\.venv
+document-qa-app\.venv\Scripts\Activate.ps1
 
-python document-qa-app/scripts/extract_text.py
-python document-qa-app/scripts/chunk_documents.py
+# 2. Install dependencies
+pip install -r document-qa-app\requirements.txt
+
+# 3. Extract text & build chunks (optional, already generated)
+python document-qa-app\scripts\extract_text.py
+python document-qa-app\scripts\chunk_documents.py
+
+# 4. Build the local Chroma index (creates chroma_db/, gitignored)
+python document-qa-app\index_chunks.py
+
+# 5. Search the index
+python document-qa-app\search.py
+# Or pass a custom question:
+python document-qa-app\search.py "What is the hostel gate timing on weekends?"
 ```
 
 ## Chunk Format (JSONL)
 
-Each line in `data/processed/chunks.jsonl` stores one topic-focused chunk with citation metadata:
+Each line in `data/chunks.jsonl` stores one topic-focused chunk with citation metadata:
 
 ```json
 {"chunk_id": "placement_rules_sample__p01__c01", "source": "placement_rules_sample.md", "page": 1, "section": "Eligibility", "text": "..."}
@@ -50,13 +67,18 @@ Each line in `data/processed/chunks.jsonl` stores one topic-focused chunk with c
 ### Folder Layout & Extraction
 - [x] Create `data/raw` for original PDF, TXT, and Markdown files.
 - [x] Create `data/processed_text` for cleaned extracted text and `data/processed` for JSONL chunks.
-- [x] Use short file names without spaces (`placement_rules_sample.md`, `hostel_faq_sample.txt`, `club_handbook_sample.txt`).
 - [x] Run extraction script and verify headings, lists, and `₹` values survived.
-- [x] Create 9 section-based JSONL chunks (`source`, `page`, `section`, `text`) in `data/processed/chunks.jsonl`.
+- [x] Create 12 section-based JSONL chunks (`source`, `page`, `section`, `text`).
+
+### Local Vector Index (Chroma)
+- [x] Create Python virtual environment (`.venv`) and install `chromadb` + `sentence-transformers`.
+- [x] Save dependencies in `requirements.txt` and ignore `chroma_db/` in `.gitignore`.
+- [x] Build `index_chunks.py` and confirm `chroma_db/` is created with 12 chunks.
+- [x] Run `search.py` with 3 real questions and record results in `eval/retrieval_notes.md`.
 
 ### Basic RAG Flow
 - [x] Collect a few documents the app should answer from.
 - [x] Split each document into small text chunks.
-- [ ] Search for chunks related to the user question.
+- [x] Search for chunks related to the user question.
 - [ ] Put the best chunks into the model prompt as evidence.
 - [ ] Return an answer with citations to the chunks used.

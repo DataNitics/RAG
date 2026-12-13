@@ -15,3 +15,8 @@ There is no mandatory placement fee for students; a refundable deposit of ₹1,0
 - Resume format: maximum 1 page, PDF only.
 - Dress code: formal attire for all pre-placement talks and interviews.
 - Support email: placement-help@example.edu (sample placeholder).
+
+## Interview Day Guidelines
+Carry two printed copies of your resume, your college ID card, and a pen to every interview venue.
+Students should arrive at least 20 minutes before the scheduled reporting time.
+If a company conducts an online coding round, stay in the designated computer lab and do not switch browser tabs.

@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Vector database (rebuild with: python index_chunks.py)
+chroma_db/
+
+# Secrets
+.env
