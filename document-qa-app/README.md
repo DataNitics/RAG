@@ -1,103 +1,124 @@
-# Document QA App
+# Document QA RAG App
 
-This project will answer only from retrieved document evidence.
+Ask questions from the sample documents and get grounded answers with source citations.
 
-## Structure
+> This project will answer only from retrieved document evidence.
+
+## Features
+
+- Loads safe, public sample documents from `data/raw/` (`.txt`, `.md`, and `.pdf`)
+- Extracts text, splits into topic-based JSONL chunks, and stores citation metadata (`chunk_id`, `source`, `page`, `section`)
+- Indexes chunks locally with **Chroma** + **Sentence Transformers** (`all-MiniLM-L6-v2`) — no paid API required
+- Builds grounded prompts enforcing inline `[source: id, page N]` citations and an abstention fallback
+- Verifies that every cited ID exists in the retrieved chunks (`citations.py`)
+- Includes a 7-question grounding evaluation with honest pass/fail notes
+
+## Repository Layout
 
 ```text
 document-qa-app/
+├── README.md
+├── LICENSE                         # MIT License
+├── requirements.txt
+├── .env.example                    # Optional LLM API key template
+├── .gitignore                      # Ignores .venv/, chroma_db/, .env
+├── ingest.py                       # One-step extract -> chunk -> index
+├── app.py                          # CLI QA app (retrieve, cite, verify)
+├── search.py                       # Vector search + grounded prompt builder
+├── citations.py                    # Inline citation extractor & verifier
+├── index_chunks.py                 # Build Chroma index from data/chunks.jsonl
+├── evaluate_grounding.py           # Runs eval_questions.json -> grounding_eval.json
+├── eval_questions.json             # 6 answerable + 1 unanswerable question
+├── grounding_eval.json             # Machine-readable graded evaluation results
 ├── data/
-│   ├── raw/                        # Original public/sample PDF, TXT, and MD files
+│   ├── raw/                        # Safe fictional sample docs (no private data)
 │   │   ├── club_handbook_sample.txt
 │   │   ├── hostel_faq_sample.txt
 │   │   └── placement_rules_sample.md
-│   ├── processed_text/             # Cleaned extracted text outputs
-│   ├── processed/
-│   │   └── chunks.jsonl            # Copy of JSONL chunks
-│   └── chunks.jsonl                # 12 searchable JSONL chunks used by index_chunks.py
-├── eval/
-│   └── retrieval_notes.md          # Sample queries & top-3 retrieved chunks
+│   ├── processed_text/             # Cleaned extracted text
+│   ├── processed/chunks.jsonl      # Copy of JSONL chunks
+│   └── chunks.jsonl                # 12 searchable chunks with metadata
 ├── examples/
-│   └── cited_answers.txt           # Sample questions with verified inline citations
+│   └── cited_answers.txt           # Example questions & verified cited answers
+├── eval/
+│   ├── retrieval_notes.md          # Top-3 retrieval inspection notes
+│   └── grounding_eval.md           # Human-readable eval report & next fixes
 ├── scripts/
-│   ├── extract_text.py             # Extract & clean PDF/TXT/MD into data/processed_text
-│   └── chunk_documents.py          # Split cleaned text into data/chunks.jsonl
-├── docs/                           # Initial starter notes for RAG basics
-├── app.py                          # Minimal QA wrapper: retrieve, gate, cite, verify
-├── citations.py                    # Extract & verify inline [source: id, page N] citations
-├── eval_questions.json             # 7-question eval set (6 answerable + 1 unanswerable)
-├── evaluate_grounding.py           # Runs eval_questions.json -> grounding_eval.json
-├── grounding_eval.json             # Manual pass/fail grounding review (6 pass, 1 fail)
-├── index_chunks.py                 # Build local Chroma vector store (chroma_db/)
-├── search.py                       # Query chroma_db/ and build citation-ready prompts
-├── requirements.txt                # Locked Python dependencies
-├── .gitignore                      # Ignores .venv/, chroma_db/, __pycache__/, .env
-├── questions.md
-└── README.md
+│   ├── extract_text.py
+│   └── chunk_documents.py
+└── docs/                           # Starter RAG notes
 ```
 
-> **Privacy note:** Do not commit private college notices, Aadhaar numbers, phone numbers, or internal company documents. All files in `data/raw/` are fictional sample documents safe for public sharing.
+## Setup (Fresh Clone)
 
-## Setup & Run
+**Requirements:** Python **3.12+** (tested on Python 3.12.7).
+
+1. Navigate into the app folder:
+   ```powershell
+   cd document-qa-app
+   ```
+2. Create and activate a virtual environment:
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+   *(macOS/Linux: `source .venv/bin/activate`)*
+3. Install dependencies:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+4. *(Optional)* Copy `.env.example` to `.env` if you connect an external LLM provider:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   No API key is required for the default local mode.
+5. Run ingestion (extract → chunk → index into `chroma_db/`):
+   ```powershell
+   python ingest.py
+   ```
+   *Note: First run downloads `all-MiniLM-L6-v2` from Hugging Face. If you hit a `xet` CAS error on Windows, set `$env:HF_HUB_DISABLE_XET='1'` before running.*
+6. Ask a question:
+   ```powershell
+   python app.py "What is the refund policy for late cancellation of a paid club event?"
+   ```
+   Or run `python app.py` with no arguments for interactive mode.
+
+## Try These Questions
+
+- `What is the refund policy for late cancellation of a paid club event?`
+- `What is the semester mess advance fee and daily dinner timing?`
+- `When can a student apply for a dream offer after accepting a placement offer?`
+- `What is the monthly parking fee for electric scooters on campus?` *(unanswerable — see known limitation below)*
+
+## Additional Commands
 
 ```powershell
-# 1. Create and activate a virtual environment
-python -m venv document-qa-app\.venv
-document-qa-app\.venv\Scripts\Activate.ps1
+# Inspect raw retrieval results
+python search.py
 
-# 2. Install dependencies
-pip install -r document-qa-app\requirements.txt
+# Print the full grounded prompt sent to an LLM
+python search.py --show-prompt "What is the refund policy for late cancellation?"
 
-# 3. Extract text & build chunks (optional, already generated)
-python document-qa-app\scripts\extract_text.py
-python document-qa-app\scripts\chunk_documents.py
+# Self-test the citation verifier
+python citations.py
 
-# 4. Build the local Chroma index (creates chroma_db/, gitignored)
-python document-qa-app\index_chunks.py
-
-# 5. Search the index
-python document-qa-app\search.py
-# Or print a full grounded prompt requiring [source: id, page N] citations:
-python document-qa-app\search.py --show-prompt "What is the refund policy for late cancellation?"
-
-# 6. Test the citation verifier
-python document-qa-app\citations.py
-
-# 7. Run the grounding evaluation harness
-python document-qa-app\evaluate_grounding.py
+# Re-run the grounding evaluation (writes grounding_eval.json)
+python evaluate_grounding.py
 ```
 
-## Chunk Format (JSONL)
+## Grounding Evaluation
 
-Each line in `data/chunks.jsonl` stores one topic-focused chunk with citation metadata:
+See [eval/grounding_eval.md](eval/grounding_eval.md) for the full table, cited text, and failure analysis (**6 pass / 1 fail**).
 
-```json
-{"chunk_id": "placement_rules_sample__p01__c01", "source": "placement_rules_sample.md", "page": 1, "section": "Eligibility", "text": "..."}
-```
+- **What works:** Direct policy questions (fees, timings, eligibility, rules) retrieved the exact right chunk at Rank 1 (`0.1669`–`0.3336` distance).
+- **What fails:** The unanswerable parking-fee question (`q7`) slipped under the loose `MAX_DISTANCE_THRESHOLD = 0.85` at distance `0.6093`, matching an unrelated chunk containing the word `"fee"`.
+- **Next fixes:** Tighten the distance threshold to `~0.45–0.50`, wire `build_prompt()` to an LLM for synthesis/refusal, and add multi-chunk evaluation questions.
 
-## Progress Checklist
+## Example Cited Answers
 
-### Folder Layout & Extraction
-- [x] Create `data/raw` for original PDF, TXT, and Markdown files.
-- [x] Create `data/processed_text` for cleaned extracted text and `data/processed` for JSONL chunks.
-- [x] Run extraction script and verify headings, lists, and `₹` values survived.
-- [x] Create 12 section-based JSONL chunks (`source`, `page`, `section`, `text`).
+See [examples/cited_answers.txt](examples/cited_answers.txt) for verified questions and answers with inline `[source: id, page N]` citations.
 
-### Local Vector Index (Chroma)
-- [x] Create Python virtual environment (`.venv`) and install `chromadb` + `sentence-transformers`.
-- [x] Save dependencies in `requirements.txt` and ignore `chroma_db/` in `.gitignore`.
-- [x] Build `index_chunks.py` and confirm `chroma_db/` is created with 12 chunks.
-- [x] Run `search.py` with 3 real questions and record results in `eval/retrieval_notes.md`.
+## Privacy & License
 
-### Grounding Evaluation
-- [x] Create `eval_questions.json` with 6 answerable questions + 1 unanswerable question.
-- [x] Run `evaluate_grounding.py` to generate `grounding_eval.json`.
-- [x] Manually grade each item `pass`/`fail` with notes (6 pass, 1 fail on `q7` showing threshold `0.85` was too loose at distance `0.6093`).
-- [x] Commit `eval_questions.json` and `grounding_eval.json` to the repo.
-
-### Basic RAG Flow
-- [x] Collect a few documents the app should answer from.
-- [x] Split each document into small text chunks.
-- [x] Search for chunks related to the user question.
-- [x] Put the best chunks into the model prompt as evidence (`build_prompt`).
-- [x] Return an answer with citations to the chunks used (`citations.py`, `examples/cited_answers.txt`).
+- All files in `data/raw/` are fictional, public-safe sample documents. Do not commit private notices, Aadhaar numbers, marksheets, phone numbers, or API keys.
+- Released under the [MIT License](LICENSE).

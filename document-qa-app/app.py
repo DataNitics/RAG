@@ -56,3 +56,35 @@ def answer_question(question: str, top_k: int = 4) -> dict:
         "citation_check_ok": ok,
         "prompt": prompt,
     }
+
+
+def main() -> None:
+    import sys
+
+    if len(sys.argv) > 1:
+        question = " ".join(sys.argv[1:])
+        result = answer_question(question)
+        print(f"\nQ: {question}\n")
+        print(f"A: {result['answer']}\n")
+        if result["citations"]:
+            c = result["citations"][0]
+            print(f"Source: {c['source']} | Page {c['page']} | Section: {c['section']} | Distance: {c['distance']}")
+        return
+
+    print("Document QA RAG App (type 'exit' to quit)\n")
+    while True:
+        try:
+            question = input("Ask a question: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not question or question.lower() in {"exit", "quit"}:
+            break
+        result = answer_question(question)
+        print(f"\nAnswer:\n{result['answer']}\n")
+        if result["citations"]:
+            c = result["citations"][0]
+            print(f"Source: {c['source']} | Page {c['page']} | Section: {c['section']} | Distance: {c['distance']}\n")
+
+
+if __name__ == "__main__":
+    main()
